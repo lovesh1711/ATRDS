@@ -1,0 +1,96 @@
+============================================================
+VALIDATION (sa, eval seed 7777, 1000 episodes)
+============================================================
+Job ID:   2520129.hn1
+Node:     cn008   cores: 20
+Models:   sa_2426195:sa_2426196:sa_2517962:sa_2517964
+Started:  Sun Oct 25 21:38:42 IST 2026
+============================================================
+validating 4 SA models x 1000 episodes, eval seed 7777, 19 workers
+  sa_2426195         /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/sa_2426195/ppo_sa.zip
+  sa_2426196         /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/sa_2426196/ppo_sa.zip
+  sa_2517962         /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/sa_2517962/ppo_sa.zip
+  sa_2517964         /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/sa_2517964/ppo_sa.zip
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p 
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+ /lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  6/60 shards, 508 s
+  12/60 shards, 513 s
+  18/60 shards, 536 s
+  24/60 shards, 724 s
+  30/60 shards, 734 s
+  36/60 shards, 805 s
+  42/60 shards, 993 s
+  48/60 shards, 1009 s
+  54/60 shards, 1061 s
+  60/60 shards, 1255 s
+done in 1256 s -> /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/val_sa_2520129/val.json
+
+1000 episodes, identical across models (sa, eval seed 7777)
+
+model                 ALL3   intr  restr   out  flight   goal clean% miss        vs best P(best)
+sa_2517964           22.43  14.26   7.96  0.21  1148.2  1.000   71.9    0                  0.996
+sa_2517962           26.11  15.18  10.22  0.71  1199.7  1.000   70.8    0  +3.68 +- 1.32   0.004
+sa_2426196           38.82  18.52  14.48  5.82  1136.1  1.000   62.1    0 +16.39 +- 2.09   0.000
+sa_2426195           39.94  22.17  14.09  3.68  1065.8  1.000   61.4    0 +17.51 +- 1.90   0.000
+
+Ranked by ALL3 (violation seconds). clean% = flights with goal reached and no
+intrusion, restricted entry or sector exit (MA: per aircraft).
+vs best = paired difference over the same episodes, +- its standard error.
+Pick the best; anything within ~2 SE of it is a statistical tie.
+
+Finished: Sun Oct 25 21:59:56 IST 2026

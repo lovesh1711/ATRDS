@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+cluster-ignore/
+.vscode/
+
+# training artefacts; the final models are in models/
+results/**/*.zip
+results/**/ppo_*_ck/
+*.pkl
+
+# cluster job scripts stay local
+cluster/

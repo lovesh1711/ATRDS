@@ -1,0 +1,173 @@
+============================================================
+ma training
+  Goal-referenced actions, CPA-featured observation,
+  anticipatory reward shaping. CPU-only by design.
+============================================================
+Job ID:      2325826.hn1
+Node:        cn270
+Cores:       40  ->  39 rollout processes
+Timesteps:   1000000
+Encoder:     attention  (ignored: resuming)
+Resume:      /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ma_2322755/ppo_ma_ck/ck_18999240_steps.zip
+Weights:     obstacle=-0.85 boundary=default separation=default
+Lagrangian:  0
+Obstacles:   exact (8 perimeter points)
+Seed:        0
+ent_coef:    default
+Checkpoints: every 1000000 steps -> /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ma_2325826
+Started at:  Wed Oct  7 04:37:39 IST 2026
+============================================================
+torch 2.6.0+cpu | numpy 2.3.5 | sb3 2.8.0
+warming BlueSky user directory...
+Reading config from /lfs/usrhome/phd/ae24d401/bluesky/settings.cfg
+Using compiled geo functions
+Reading magnetic variation data
+Warning: RTree could not be loaded. areafilter get_intersecting and get_knearest won't work
+Loading global navigation database...
+Reading cache: /lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+Successfully loaded OpenAP performance model
+Failed to load BADA performance model
+Successfully loaded legacy performance model
+Successfully loaded plugin AREA
+Successfully loaded plugin DATAFEED
+bluesky ready
+
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+obstacle geometry: exact
+shaping overrides: {'w_obstacle': -0.85, 'obstacle_mode': 'exact', 'obstacle_points': 8}
+Reading config from /lfs/usrhome/phd/ae24d401/bluesky/settings.cfg
+Using compiled geo functions
+Reading magnetic variation data
+Warning: RTree could not be loaded. areafilter get_intersecting and get_knearest won't work
+Loading global navigation database...
+Reading cache: /lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+Successfully loaded OpenAP performance model
+Failed to load BADA performance model
+Successfully loaded legacy performance model
+Successfully loaded plugin AREA
+Successfully loaded plugin DATAFEED
+loaded VecNormalize stats from /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ma_2322755/ppo_ma_ck/ck_vecnormalize_18999240_steps.pkl
+resumed from /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ma_2322755/ppo_ma_ck/ck_18999240_steps.zip at 18999240 steps
+---------------------------------
+| rollout/           |          |
+|    ep_len_mean     | 121      |
+|    ep_rew_mean     | -97.9    |
+| time/              |          |
+|    fps             | 3369     |
+|    iterations      | 1        |
+|    time_elapsed    | 59       |
+|    total_timesteps | 19198920 |
+---------------------------------
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 114        |
+|    ep_rew_mean          | -97.1      |
+| time/                   |            |
+|    fps                  | 1422       |
+|    iterations           | 2          |
+|    time_elapsed         | 280        |
+|    total_timesteps      | 19398600   |
+| train/                  |            |
+|    approx_kl            | 0.12192247 |
+|    clip_fraction        | 0.37       |
+|    clip_range           | 0.2        |
+|    entropy_loss         | -1.36      |
+|    explained_variance   | 0.903      |
+|    learning_rate        | 0.0003     |
+|    loss                 | -0.0308    |
+|    n_updates            | 960        |
+|    policy_gradient_loss | -0.00336   |
+|    std                  | 0.484      |
+|    value_loss           | 0.0199     |
+----------------------------------------
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 121        |
+|    ep_rew_mean          | -116       |
+| time/                   |            |
+|    fps                  | 1197       |
+|    iterations           | 3          |
+|    time_elapsed         | 500        |
+|    total_timesteps      | 19598280   |
+| train/                  |            |
+|    approx_kl            | 0.12305863 |
+|    clip_fraction        | 0.357      |
+|    clip_range           | 0.2        |
+|    entropy_loss         | -1.36      |
+|    explained_variance   | 0.899      |
+|    learning_rate        | 0.0003     |
+|    loss                 | -0.0275    |
+|    n_updates            | 970        |
+|    policy_gradient_loss | -0.0026    |
+|    std                  | 0.482      |
+|    value_loss           | 0.0187     |
+----------------------------------------
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 115        |
+|    ep_rew_mean          | -121       |
+| time/                   |            |
+|    fps                  | 1109       |
+|    iterations           | 4          |
+|    time_elapsed         | 719        |
+|    total_timesteps      | 19797960   |
+| train/                  |            |
+|    approx_kl            | 0.12570867 |
+|    clip_fraction        | 0.36       |
+|    clip_range           | 0.2        |
+|    entropy_loss         | -1.34      |
+|    explained_variance   | 0.899      |
+|    learning_rate        | 0.0003     |
+|    loss                 | -0.0265    |
+|    n_updates            | 980        |
+|    policy_gradient_loss | -0.00156   |
+|    std                  | 0.477      |
+|    value_loss           | 0.019      |
+----------------------------------------
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 114        |
+|    ep_rew_mean          | -118       |
+| time/                   |            |
+|    fps                  | 1064       |
+|    iterations           | 5          |
+|    time_elapsed         | 937        |
+|    total_timesteps      | 19997640   |
+| train/                  |            |
+|    approx_kl            | 0.11988988 |
+|    clip_fraction        | 0.352      |
+|    clip_range           | 0.2        |
+|    entropy_loss         | -1.33      |
+|    explained_variance   | 0.905      |
+|    learning_rate        | 0.0003     |
+|    loss                 | -0.0301    |
+|    n_updates            | 990        |
+|    policy_gradient_loss | -0.00223   |
+|    std                  | 0.475      |
+|    value_loss           | 0.02       |
+----------------------------------------
+----------------------------------------
+| rollout/                |            |
+|    ep_len_mean          | 114        |
+|    ep_rew_mean          | -64.9      |
+| time/                   |            |
+|    fps                  | 1032       |
+|    iterations           | 6          |
+|    time_elapsed         | 1159       |
+|    total_timesteps      | 20197320   |
+| train/                  |            |
+|    approx_kl            | 0.12637593 |
+|    clip_fraction        | 0.362      |
+|    clip_range           | 0.2        |
+|    entropy_loss         | -1.31      |
+|    explained_variance   | 0.891      |
+|    learning_rate        | 0.0003     |
+|    loss                 | -0.0265    |
+|    n_updates            | 1000       |
+|    policy_gradient_loss | -0.000711  |
+|    std                  | 0.47       |
+|    value_loss           | 0.021      |
+----------------------------------------
+saved policy to /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ma_2325826/ppo_ma.zip
+
+Job finished at: Wed Oct  7 05:00:27 IST 2026

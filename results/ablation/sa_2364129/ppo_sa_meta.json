@@ -1,0 +1,1 @@
+{"obstacle_mode": "exact", "obstacle_points": 8, "route_mode": "goal", "route_clearance_nm": 2.5, "route_max_replans": 0, "scan_headings": 0, "encoder": "attention", "resumed_from": null, "bounded_mean": false, "max_std": null, "ent_coef": 0.02, "seed": 2}

@@ -1,0 +1,155 @@
+validating 4 MA models x 300 episodes, eval seed 7777, 19 workers
+  goal_mlp           /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ablation/ma_2325826/ppo_ma.zip
+  route_s0           /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ablation/ma_2371182/ppo_ma.zip
+  route_s1           /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ablation/ma_2371184/ppo_ma.zip
+  probe1_off3        /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/ablation/ma_2517963/ppo_ma.zip  overrides {'route_lateral_offset_nm': 3}
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+
+
+Using compiled geo functions
+Using compiled geo functions
+Using compiled geo functions
+Using compiled geo functions
+Using compiled geo functions
+Using compiled geo functions
+Reading magnetic variation dataReading magnetic variation dataReading magnetic variation data
+
+
+Reading magnetic variation dataUsing compiled geo functions
+
+Reading magnetic variation data
+Using compiled geo functions
+Reading magnetic variation data
+Using compiled geo functions
+Reading magnetic variation data
+Using compiled geo functions
+Reading magnetic variation data
+Using compiled geo functions
+Using compiled geo functions
+Reading magnetic variation data
+Using compiled geo functions
+Using compiled geo functions
+Using compiled geo functions
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+Using compiled geo functions
+Reading magnetic variation data
+Using compiled geo functions
+Reading magnetic variation data
+Using compiled geo functions
+Reading magnetic variation data
+Using compiled geo functions
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+
+
+
+
+
+
+
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+ 
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Simulation node b'\x00A\xcf_\xf4' quitting.
+Simulation node b'\x00V\x0c\xcc\xab' quitting.
+Simulation node b'\x00.LN\xb9' quitting.
+Simulation node b'\x00`k{\x99' quitting.
+Simulation node b'\x00Ux9\xfb' quitting.
+  6/60 shards, 236 s
+Simulation node b'\x00\r+-\x8f' quitting.
+Simulation node b'\x00\xf2\x1d,F' quitting.
+Simulation node b'\x00\xe5\xb1\x03\xe2' quitting.
+Simulation node b'\x00w+\xbd\xf3' quitting.
+Simulation node b'\x00]y\xabZ' quitting.
+Simulation node b"\x00\xa4M'M" quitting.
+  12/60 shards, 239 s
+Simulation node b'\x00\xe8z\xbb\x1c' quitting.
+Simulation node b'\x00\x14\x87\xd2:' quitting.
+Simulation node b'\x00\x81\xc2\x80\x92' quitting.
+Simulation node b'\x00]U\xc8\xd4' quitting.
+Simulation node b'\x00\xe8&\xd7\xa1' quitting.
+Simulation node b'\x00=\xd60\n' quitting.
+  18/60 shards, 303 s
+Simulation node b'\x00*\x11@+' quitting.
+Simulation node b'\x00\xffd\xc7\xb7' quitting.
+Simulation node b'\x00A\xcf_\xf4' quitting.
+Simulation node b'\x00\x14\x87\xd2:' quitting.
+Simulation node b'\x00.LN\xb9' quitting.
+Simulation node b'\x00\r+-\x8f' quitting.
+  24/60 shards, 477 s
+Simulation node b'\x00`k{\x99' quitting.
+Simulation node b'\x00]y\xabZ' quitting.
+Simulation node b'\x00\xf2\x1d,F' quitting.
+Simulation node b"\x00\xa4M'M" quitting.
+Simulation node b'\x00w+\xbd\xf3' quitting.
+Simulation node b'\x00V\x0c\xcc\xab' quitting.
+  30/60 shards, 497 s
+Simulation node b'\x00\xe5\xb1\x03\xe2' quitting.
+Simulation node b'\x00\xe8&\xd7\xa1' quitting.
+Simulation node b'\x00\xe8z\xbb\x1c' quitting.
+Simulation node b'\x00Ux9\xfb' quitting.
+Simulation node b'\x00\x81\xc2\x80\x92' quitting.
+Simulation node b'\x00]U\xc8\xd4' quitting.
+  36/60 shards, 545 s
+Simulation node b'\x00*\x11@+' quitting.
+Simulation node b'\x00=\xd60\n' quitting.
+Simulation node b'\x00\xffd\xc7\xb7' quitting.
+Simulation node b'\x00.LN\xb9' quitting.
+Simulation node b'\x00A\xcf_\xf4' quitting.
+Simulation node b'\x00]y\xabZ' quitting.
+  42/60 shards, 725 s
+  48/60 shards, 907 s
+  54/60 shards, 950 s
+  60/60 shards, 1134 s
+done in 1134 s -> /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/val_ma_2723454/val.json
+
+300 episodes, identical across models (ma, eval seed 7777)
+
+model                 ALL3   intr  restr   out  flight   goal clean% miss        vs best P(best)
+probe1_off3          14.81   3.33  10.05  1.44  1134.2  1.000   87.8    0                  1.000
+route_s1             30.96  12.10  12.08  6.78  1069.6  0.994   78.6   19 +16.14 +- 2.06   0.000
+route_s0             37.94  19.35  13.36  5.23  1059.9  0.994   72.8   19 +23.13 +- 2.73   0.000
+goal_mlp             58.16  11.43  44.28  2.45   902.5  1.000   60.3    0 +43.35 +- 2.89   0.000
+
+Ranked by ALL3 (violation seconds). clean% = flights with goal reached and no
+intrusion, restricted entry or sector exit (MA: per aircraft).
+vs best = paired difference over the same episodes, +- its standard error.
+Pick the best; anything within ~2 SE of it is a statistical tie.
