@@ -1,0 +1,14 @@
+1000 episodes, identical across models (sa, eval seed 7777)
+
+model                 ALL3   intr  restr   out  flight   goal clean% miss        vs best P(best)
+r_rou_BOTH_90_1.5    67.44  56.76   8.58  2.10  1098.6  1.000   41.3    0                  0.794
+r_rou_BOTH_90_2.0    70.36  53.12   9.16  8.08  1116.4  0.999   44.4    1  +2.93 +- 3.56   0.205
+r_rou_BOTH_90_1.2    79.20  69.31   8.77  1.12  1099.1  1.000   37.6    0 +11.76 +- 2.70   0.000
+r_rou_BOTH_90_2.5    82.74  54.90  12.72 15.12  1137.3  0.997   44.4    3 +15.30 +- 5.87   0.000
+r_rou_BOTH_60_3.0    83.50  51.71  11.19 20.60  1138.6  0.992   45.2    8 +16.06 +- 6.48   0.001
+r_rou_BOTH_90_3.0    92.12  51.98  13.28 26.87  1152.3  0.991   44.7    9 +24.69 +- 7.68   0.000
+
+Ranked by ALL3 (violation seconds). clean% = flights with goal reached and no
+intrusion, restricted entry or sector exit (MA: per aircraft).
+vs best = paired difference over the same episodes, +- its standard error.
+Pick the best; anything within ~2 SE of it is a statistical tie.

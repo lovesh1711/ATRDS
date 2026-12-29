@@ -1,0 +1,107 @@
+validating 11 MA models x 300 episodes, eval seed 7777, 7 workers
+  r_none             /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False}
+  r_cur_BOTH_120_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 120, 'mvp_rfach': 1.01}
+  r_cur_BOTH_120_1.2 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 120, 'mvp_rfach': 1.2}
+  r_cur_BOTH_120_1.5 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 120, 'mvp_rfach': 1.5}
+  r_cur_BOTH_300_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 300, 'mvp_rfach': 1.01}
+  r_cur_BOTH_300_1.2 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 300, 'mvp_rfach': 1.2}
+  r_cur_BOTH_300_1.5 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 300, 'mvp_rfach': 1.5}
+  r_cur_BOTH_600_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 600, 'mvp_rfach': 1.01}
+  r_cur_BOTH_600_1.2 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 600, 'mvp_rfach': 1.2}
+  r_cur_BOTH_600_1.5 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 600, 'mvp_rfach': 1.5}
+  r_cur_HDG_120_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'HDG', 'mvp_dtlook': 120, 'mvp_rfach': 1.01}
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+Using Python-based geo functionsUsing Python-based geo functionsUsing Python-based geo functionsUsing Python-based geo functionsUsing Python-based geo functionsUsing Python-based geo functions
+
+
+
+
+
+Using Python-based geo functions
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Reading magnetic variation dataReading magnetic variation dataReading magnetic variation dataReading magnetic variation dataReading magnetic variation dataReading magnetic variation data
+
+
+
+
+
+Reading magnetic variation data
+
+
+
+/lfs/usrhome/phd/ae24d401/bluesky/cache/navdata.p
+
+
+
+
+
+Simulation node b'\x00\x02\xfdL\xf0' quitting.
+  2/22 shards, 2106 s
+Simulation node b'\x00\xe0\xb8\xa5\xbf' quitting.
+Simulation node b'\x00\xa8\xef+.' quitting.
+  4/22 shards, 2311 s
+Simulation node b'\x00\x08\xec06' quitting.
+Simulation node b'\x00k)\x80}' quitting.
+  6/22 shards, 2363 s
+Simulation node b'\x00\x02U\xbbo' quitting.
+Simulation node b"\x00\xe1'J\xd6" quitting.
+  8/22 shards, 4286 s
+Simulation node b'\x00\x02\xfdL\xf0' quitting.
+Simulation node b'\x00\xe0\xb8\xa5\xbf' quitting.
+  10/22 shards, 4590 s
+Simulation node b'\x00\xa8\xef+.' quitting.
+Simulation node b'\x00\x08\xec06' quitting.
+  12/22 shards, 4674 s
+Simulation node b'\x00k)\x80}' quitting.
+Simulation node b"\x00\xe1'J\xd6" quitting.
+  14/22 shards, 4773 s
+Simulation node b'\x00\x02U\xbbo' quitting.
+Simulation node b'\x00\x02\xfdL\xf0' quitting.
+  16/22 shards, 6789 s
+  18/22 shards, 6936 s
+  20/22 shards, 7087 s
+  22/22 shards, 8709 s
+done in 8710 s -> /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/val_ma_2731914/val.json
+
+300 episodes, identical across models (ma, eval seed 7777)
+
+model                 ALL3   intr  restr   out  flight   goal clean% miss        vs best P(best)
+r_cur_BOTH_120_1.2   16.68   0.05  11.57  5.06  1124.0  1.000   88.1    0                  0.993
+r_cur_BOTH_120_1.5   23.16   0.08  14.62  8.46  1138.6  0.998   85.4    6  +6.47 +- 2.73   0.002
+r_cur_BOTH_120_1.01   24.32   0.30  10.34 13.68  1128.8  0.994   87.2   17  +7.64 +- 3.21   0.005
+r_cur_HDG_120_1.01   48.57   9.89  15.74 22.94  1162.8  0.986   77.5   43 +31.88 +- 5.64   0.000
+r_cur_BOTH_300_1.2   63.65   0.09  41.35 22.20  1191.1  0.986   76.6   42 +46.96 +- 5.46   0.000
+r_cur_BOTH_300_1.5   70.44   0.05  45.56 24.84  1209.0  0.983   74.3   50 +53.76 +- 6.07   0.000
+r_cur_BOTH_300_1.01   74.84   0.50  40.67 33.67  1190.2  0.981   76.7   57 +58.16 +- 6.93   0.000
+r_none              141.07 136.25   4.83  0.00  1085.8  1.000   25.3    0 +124.39 +- 6.99   0.000
+r_cur_BOTH_600_1.2  198.87   0.30 124.70 73.86  1313.2  0.934   55.8  198 +182.18 +- 12.11   0.000
+r_cur_BOTH_600_1.5  216.96   0.14 128.44 88.38  1335.5  0.929   55.1  212 +200.27 +- 12.65   0.000
+r_cur_BOTH_600_1.01  228.99   0.92 122.31 105.76  1324.2  0.918   55.5  245 +212.31 +- 13.78   0.000
+
+Ranked by ALL3 (violation seconds). clean% = flights with goal reached and no
+intrusion, restricted entry or sector exit (MA: per aircraft).
+vs best = paired difference over the same episodes, +- its standard error.
+Pick the best; anything within ~2 SE of it is a statistical tie.

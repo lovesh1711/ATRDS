@@ -1,0 +1,85 @@
+validating 7 SA models x 1000 episodes, eval seed 7777, 7 workers
+  r_cur_BOTH_60_1.2  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/sa/ppo_sa.zip  overrides {'policy': 'zero', 'probe': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 60, 'mvp_rfach': 1.2}
+  r_cur_BOTH_60_1.5  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/sa/ppo_sa.zip  overrides {'policy': 'zero', 'probe': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 60, 'mvp_rfach': 1.5}
+  r_cur_BOTH_60_2.0  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/sa/ppo_sa.zip  overrides {'policy': 'zero', 'probe': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 60, 'mvp_rfach': 2.0}
+  r_cur_BOTH_60_2.5  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/sa/ppo_sa.zip  overrides {'policy': 'zero', 'probe': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 60, 'mvp_rfach': 2.5}
+  r_cur_BOTH_60_3.0  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/sa/ppo_sa.zip  overrides {'policy': 'zero', 'probe': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 60, 'mvp_rfach': 3.0}
+  r_cur_BOTH_90_1.2  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/sa/ppo_sa.zip  overrides {'policy': 'zero', 'probe': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 90, 'mvp_rfach': 1.2}
+  r_cur_BOTH_90_1.5  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/sa/ppo_sa.zip  overrides {'policy': 'zero', 'probe': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 90, 'mvp_rfach': 1.5}
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+Using Python-based geo functions
+Using Python-based geo functions
+Using Python-based geo functions
+Using Python-based geo functions
+Using Python-based geo functions
+Using Python-based geo functions
+Using Python-based geo functions
+
+
+
+
+
+
+
+
+
+
+
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation dataReading magnetic variation dataReading magnetic variation data
+
+
+Reading magnetic variation data
+Reading magnetic variation data
+
+
+
+Simulation node b'\x00\x0b\r\x91\xd2' quitting.
+  2/21 shards, 1253 s
+Simulation node b'\x008]\xd8\x00' quitting.
+Simulation node b'\x00\r\x02!?' quitting.
+  4/21 shards, 1261 s
+Simulation node b'\x00-<8\x0b' quitting.
+Simulation node b'\x00\xb3J\xf5\x19' quitting.
+  6/21 shards, 1322 s
+Simulation node b'\x008<\xaa\xad' quitting.
+Simulation node b'\x003\x07~\x1d' quitting.
+  8/21 shards, 2536 s
+Simulation node b'\x008]\xd8\x00' quitting.
+Simulation node b'\x00\x0b\r\x91\xd2' quitting.
+  10/21 shards, 2593 s
+Simulation node b'\x00-<8\x0b' quitting.
+Simulation node b'\x00\r\x02!?' quitting.
+  12/21 shards, 2616 s
+Simulation node b'\x00\xb3J\xf5\x19' quitting.
+Simulation node b'\x008<\xaa\xad' quitting.
+  14/21 shards, 2745 s
+Simulation node b'\x003\x07~\x1d' quitting.
+  16/21 shards, 3855 s
+  18/21 shards, 3873 s
+  20/21 shards, 3965 s
+  21/21 shards, 4062 s
+done in 4062 s -> /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/val_sa_2732062/val.json
+
+1000 episodes, identical across models (sa, eval seed 7777)
+
+model                 ALL3   intr  restr   out  flight   goal clean% miss        vs best P(best)
+r_cur_BOTH_60_1.2    96.70  51.88   9.54 35.27  1162.4  0.994   66.5    6                  0.425
+r_cur_BOTH_90_1.2    98.88  46.10  10.36 42.42  1177.5  0.986   67.8   14  +2.19 +- 7.60   0.311
+r_cur_BOTH_60_1.5   100.25  43.01  10.90 46.34  1180.3  0.985   65.5   15  +3.55 +- 8.54   0.260
+r_cur_BOTH_90_1.5   115.34  45.86  11.05 58.43  1200.3  0.981   67.1   19 +18.65 +- 9.32   0.004
+r_cur_BOTH_60_2.0   129.06  46.87  12.60 69.60  1219.2  0.972   64.2   28 +32.37 +- 11.57   0.000
+r_cur_BOTH_60_2.5   161.85  46.58  12.99 102.28  1258.6  0.963   63.2   37 +65.15 +- 14.31   0.000
+r_cur_BOTH_60_3.0   173.06  45.44  12.89 114.73  1266.0  0.960   61.7   40 +76.36 +- 14.46   0.000
+
+Ranked by ALL3 (violation seconds). clean% = flights with goal reached and no
+intrusion, restricted entry or sector exit (MA: per aircraft).
+vs best = paired difference over the same episodes, +- its standard error.
+Pick the best; anything within ~2 SE of it is a statistical tie.

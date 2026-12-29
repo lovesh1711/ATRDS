@@ -1,0 +1,88 @@
+validating 11 MA models x 300 episodes, eval seed 7777, 7 workers
+  r_cur_SPD_300_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'SPD', 'mvp_dtlook': 300, 'mvp_rfach': 1.01}
+  r_cur_SPD_300_1.2  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'SPD', 'mvp_dtlook': 300, 'mvp_rfach': 1.2}
+  r_cur_SPD_300_1.5  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'SPD', 'mvp_dtlook': 300, 'mvp_rfach': 1.5}
+  r_cur_SPD_600_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'SPD', 'mvp_dtlook': 600, 'mvp_rfach': 1.01}
+  r_cur_SPD_600_1.2  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'SPD', 'mvp_dtlook': 600, 'mvp_rfach': 1.2}
+  r_cur_SPD_600_1.5  /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'SPD', 'mvp_dtlook': 600, 'mvp_rfach': 1.5}
+  r_rou_BOTH_120_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'route', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 120, 'mvp_rfach': 1.01}
+  r_rou_BOTH_120_1.2 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'route', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 120, 'mvp_rfach': 1.2}
+  r_rou_BOTH_120_1.5 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'route', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 120, 'mvp_rfach': 1.5}
+  r_rou_BOTH_300_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'route', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 300, 'mvp_rfach': 1.01}
+  r_rou_BOTH_300_1.2 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'route', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 300, 'mvp_rfach': 1.2}
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+Using Python-based geo functions
+Using Python-based geo functions
+Using Python-based geo functionsUsing Python-based geo functionsUsing Python-based geo functions
+
+
+Using Python-based geo functions
+Using Python-based geo functions
+
+
+
+
+
+
+
+
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+Reading magnetic variation data
+Simulation node b'\x00\x1aW\x9c{' quitting.
+  2/22 shards, 2392 s
+Simulation node b'\x00\xb8\xa34f' quitting.
+Simulation node b'\x00\nk\xdf\x93' quitting.
+  4/22 shards, 2542 s
+Simulation node b'\x00\xfb\xf1\xe9\x1e' quitting.
+Simulation node b'\x00\xcf\xff\x9f<' quitting.
+  6/22 shards, 2585 s
+Simulation node b'\x00\xeaG\xdb\x9b' quitting.
+Simulation node b'\x00r\xfcM\x97' quitting.
+  8/22 shards, 4660 s
+Simulation node b'\x00\xeaG\xdb\x9b' quitting.
+Simulation node b'\x00\x1aW\x9c{' quitting.
+  10/22 shards, 4873 s
+Simulation node b'\x00\nk\xdf\x93' quitting.
+Simulation node b'\x00r\xfcM\x97' quitting.
+  12/22 shards, 4913 s
+Simulation node b'\x00\xb8\xa34f' quitting.
+Simulation node b'\x00\xfb\xf1\xe9\x1e' quitting.
+  14/22 shards, 5023 s
+Simulation node b'\x00\xcf\xff\x9f<' quitting.
+Simulation node b'\x00\xeaG\xdb\x9b' quitting.
+  16/22 shards, 6814 s
+  18/22 shards, 6970 s
+  20/22 shards, 7117 s
+  22/22 shards, 8718 s
+done in 8718 s -> /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/val_ma_2731916/val.json
+
+300 episodes, identical across models (ma, eval seed 7777)
+
+model                 ALL3   intr  restr   out  flight   goal clean% miss        vs best P(best)
+r_rou_BOTH_120_1.5   17.11   5.73   8.20  3.18  1113.0  0.999   72.8    4                  0.939
+r_rou_BOTH_120_1.2   19.95  10.59   7.46  1.90  1107.4  0.999   62.7    2  +2.84 +- 1.91   0.061
+r_rou_BOTH_300_1.2   26.63  15.65   8.46  2.51  1117.4  0.999   46.7    4  +9.51 +- 2.82   0.000
+r_rou_BOTH_120_1.01   47.55  40.36   6.86  0.34  1103.6  1.000   36.3    0 +30.44 +- 2.87   0.000
+r_rou_BOTH_300_1.01   59.37  51.60   7.43  0.34  1110.5  1.000   30.1    0 +42.26 +- 3.49   0.000
+r_cur_SPD_300_1.2   112.42  25.85  39.30 47.27  1216.1  0.975   48.6   75 +95.31 +- 8.92   0.000
+r_cur_SPD_300_1.5   119.84  28.34  37.78 53.73  1215.6  0.973   46.0   80 +102.73 +- 9.44   0.000
+r_cur_SPD_300_1.01  122.12  23.75  39.08 59.29  1229.6  0.964   48.8  107 +105.01 +- 9.60   0.000
+r_cur_SPD_600_1.5   218.94  24.95 116.94 77.06  1269.6  0.933   39.0  201 +201.83 +- 13.24   0.000
+r_cur_SPD_600_1.2   229.83  24.35 123.05 82.44  1288.1  0.924   40.2  227 +212.72 +- 14.53   0.000
+r_cur_SPD_600_1.01  242.57  22.07 125.62 94.88  1304.2  0.918   39.9  246 +225.46 +- 15.46   0.000
+
+Ranked by ALL3 (violation seconds). clean% = flights with goal reached and no
+intrusion, restricted entry or sector exit (MA: per aircraft).
+vs best = paired difference over the same episodes, +- its standard error.
+Pick the best; anything within ~2 SE of it is a statistical tie.

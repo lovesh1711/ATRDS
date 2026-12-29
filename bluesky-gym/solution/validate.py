@@ -12,6 +12,14 @@ and "label=" in front to name it:
     python -m solution.validate --kind sa --episodes 1000 --out val_sa.json         ../models/sa/ppo_sa.zip sa_2527464 sa_2527464@14
     python -m solution.validate --kind ma --episodes 300 --out val_ma.json         off3=ma_2531101+route_lateral_offset_nm=3
     python -m solution.validate --summarize val_sa.json [more.json ...]
+
+Baselines: "+policy=zero" flies the zero action of the model's MDP (the
+planned route at nominal speed), and any "+mvp_..." key also switches on
+BlueSky's MVP conflict resolution (solution/mvp.py):
+
+    python -m solution.validate --kind sa --episodes 1000 --out val_sa_mvp.json \
+        route=../models/sa/ppo_sa.zip+policy=zero+probe=false \
+        mvp=../models/sa/ppo_sa.zip+policy=zero+probe=false+mvp_dtlook=300
 """
 import argparse
 import contextlib
@@ -112,12 +120,22 @@ def _work(task):
     from core.scenario import ScenarioGenerator
     from solution.evaluate import resolve_mdp_kw
     from solution.envs import ShapedSectorEnv, ShapedSectorZooEnv
+    from solution.mvp import enable_mvp, split_mvp
     from solution.wrappers import FlattenObs
     with contextlib.redirect_stdout(io.StringIO()):
         kw = resolve_mdp_kw(model)
+    overrides = dict(overrides)
+    policy = overrides.pop("policy", "model")
+    mvp, overrides = split_mvp(overrides)
     kw.update(overrides)
-    pol = PPO.load(model, device="cpu")
-    act = lambda o: pol.predict(o, deterministic=True)[0]
+    if policy == "zero":
+        # the model only supplies the MDP (routes, action mapping)
+        act = lambda o: np.zeros(2, dtype=np.float32)
+    elif policy == "model":
+        pol = PPO.load(model, device="cpu")
+        act = lambda o: pol.predict(o, deterministic=True)[0]
+    else:
+        raise SystemExit(f"policy={policy!r}: expected 'model' or 'zero'")
     rng, _ = seeding.np_random(seed)
     if kind == "sa":
         env = gym.wrappers.FlattenObservation(ShapedSectorEnv(**kw))
@@ -136,6 +154,11 @@ def _work(task):
             continue
         raw._fixed_scenario = sc
         obs, _ = env.reset()
+        if mvp is not None:
+            if kind == "sa":
+                enable_mvp([raw.agent], raw.intruder_ids, **mvp)
+            else:
+                enable_mvp(list(env.agents), (), **mvp)
         if kind == "sa":
             done = False
             while not done:

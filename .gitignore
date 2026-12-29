@@ -11,3 +11,6 @@ results/**/ppo_*_ck/
 
 # cluster job scripts stay local
 cluster/
+
+# paper draft stays local
+latex/
