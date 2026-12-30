@@ -1,9 +1,9 @@
 """Paper Fig. 4: the maneuver probe, 27 predicted trajectories from one situation.
 
-Run from bluesky-gym/:
+Run from any folder, e.g. the repository root:
 
-    python ../results/analysis/fig_probe.py search            # list candidate moments
-    python ../results/analysis/fig_probe.py figure 4 290      # paper figure: episode, time (s)
+    python results/analysis/fig_probe.py search            # list candidate moments
+    python results/analysis/fig_probe.py figure 4 290      # paper figure: episode, time (s)
 
 A single-aircraft validation episode (eval seed 7777, as in fig_scenario.py)
 is stepped forward without BlueSky: the controlled aircraft flies the zero
@@ -24,11 +24,11 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon as MplPolygon, Patch
-import matplotlib.patheffects as pe
+from matplotlib.patches import Polygon as MplPolygon
 from matplotlib.lines import Line2D
 
-sys.path.insert(0, os.getcwd())          # run from bluesky-gym/, like the other scripts
+GYM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "bluesky-gym")
+sys.path.insert(0, GYM)                  # the code, from wherever the script is started
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import fig_anchor as fa                  # noqa: E402
@@ -134,69 +134,77 @@ def search(episodes=range(0, 25)):
         print(f"-- ep {k} done", flush=True)
 
 
-def figure(k, t, radius=22.0):
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral"],
-                         "font.size": 8, "pdf.fonttype": 42, "hatch.linewidth": 0.5,
+def scale_bar(ax, x, y, length):
+    ax.plot([x, x + length], [y, y], color="k", lw=1.2, solid_capstyle="butt", zorder=9)
+    ax.text(x + length / 2, y + 0.7, f"{length:g} NM", ha="center", va="bottom", fontsize=7, zorder=9,
+            bbox=dict(fc="white", ec="none", pad=0.6))
+
+
+def figure(k, t):
+    """One panel per speed, so that no candidate hides another."""
+    plt.rcParams.update({"font.family": "serif",
+                         "font.serif": ["Times New Roman", "Liberation Serif", "STIXGeneral"],
+                         "font.size": 8, "pdf.fonttype": 42, "hatch.linewidth": 0.4,
                          "mathtext.fontset": "stix"})
     s = situation(k, t)
     probe, feats, traj = run_probe(s)
     cls = outcome(feats)
     colors = {"clear": C_CLEAR, "los": C_LOS, "area": C_AREA, "exit": C_EXIT}
+    ends = {"clear": "o", "los": "x", "area": "s", "exit": "^"}
     xy = fa.xy
-
-    fig, ax = plt.subplots(figsize=(3.5, 3.0))
-    sector = s["nm"](np.asarray(s["sc"].sector))
-    ax.add_patch(MplPolygon(np.column_stack(xy(sector)), closed=True, fill=False,
-                            ec="0.35", lw=0.9))
-    for ob in s["sc"].obstacles:
-        P = s["nm"](np.asarray(ob.vertices))
-        ax.add_patch(MplPolygon(np.column_stack(xy(P)), closed=True, fc=fa.AREA_FC,
-                                ec=fa.AREA_EC, lw=0.7, hatch="////", zorder=2))
-
-    # intruders near the aircraft: position, 5 NM circle, predicted track
-    for tr in s["tracks"]:
-        if np.linalg.norm(tr[0] - s["own"]) > radius + 25.0:
-            continue
-        ax.plot(*xy(tr), color="0.45", lw=0.7, ls=(0, (1, 1.2)), zorder=3)
-        fa_tri(ax, tr[0], tr[min(5, len(tr) - 1)], "0.25")
-
-    order = np.argsort([{"clear": 0, "exit": 1, "area": 2, "los": 3}[c] for c in cls])
     zero = int(np.flatnonzero((probe.a0 == 0) & (probe.a1 == 0))[0])
-    outline = [pe.Stroke(linewidth=2.6, foreground="k"), pe.Normal()]
-    for c in order:
-        if c == zero:
-            ax.plot(*xy(traj[c]), color=colors[cls[c]], lw=1.5, zorder=6, path_effects=outline)
-        else:
-            ax.plot(*xy(traj[c]), color=colors[cls[c]], lw=0.7, alpha=0.85, zorder=5)
-        ax.plot(*xy(traj[c, -1]), ls="", marker="o", ms=1.6, color=colors[cls[c]], zorder=5)
-    fa_tri(ax, s["own"], traj[zero, 3], fa.BLUE, size=1.6)
-
     e, n = s["own"][1], s["own"][0]
-    ax.set_xlim(e - radius, e + radius)
-    ax.set_ylim(n - radius, n + radius)
-    ax.set_aspect("equal")
-    ax.set_xticks([]); ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
+
+    fig, axes = plt.subplots(1, 3, figsize=(3.5, 1.72))
+    fig.subplots_adjust(left=0.005, right=0.995, top=0.9, bottom=0.225, wspace=0.04)
+    for ax, a1, name in zip(axes, (-1.0, 0.0, 1.0), ("200 kt", "292 kt", "317 kt")):
+        for ob in s["sc"].obstacles:
+            P = s["nm"](np.asarray(ob.vertices))
+            ax.add_patch(MplPolygon(np.column_stack(xy(P)), closed=True, fc=fa.AREA_FC,
+                                    ec=fa.AREA_EC, lw=0.6, hatch="////", zorder=2))
+        for tr in s["tracks"]:
+            ax.plot(*xy(tr), color="0.45", lw=0.7, ls=(0, (1, 1.2)), zorder=3)
+            fa_tri(ax, tr[0], tr[5], "0.25", size=1.5)
+        for c in np.flatnonzero(probe.a1 == a1):
+            col = colors[cls[c]]
+            ax.plot(*xy(traj[c]), color=col, lw=1.6 if c == zero else 0.8, zorder=5)
+            ax.plot(*xy(traj[c, -1]), ls="", marker=ends[cls[c]], ms=2.8, mew=0.9, color=col,
+                    zorder=6)
+        if a1 == 0.0:                       # where the zero action loses separation
+            T = np.stack(s["tracks"], axis=1)                              # (n + 1, J, 2)
+            d = np.linalg.norm(T - traj[zero][:, None, :], axis=2)
+            i, j = np.unravel_index(np.argmin(d), d.shape)
+            q = T[i, j]
+            ax.add_patch(plt.Circle((q[1], q[0]), LOS_NM, fill=False, ec="k", lw=0.8,
+                                    ls=(0, (3, 1.5)), zorder=7))
+            ax.plot(q[1], q[0], "k.", ms=3, zorder=7)
+            print("zero action: closest approach", round(float(d.min()), 2), "NM at", i, "s")
+        fa_tri(ax, s["own"], traj[zero, 3], fa.BLUE, size=1.7)
+        ax.set_xlim(e - 5.0, e + 25.0)
+        ax.set_ylim(n - 21.0, n + 13.0)
+        ax.set_aspect("equal")
+        ax.set_xticks([]); ax.set_yticks([])
+        for sp in ax.spines.values():
+            sp.set_color("0.7"); sp.set_linewidth(0.5)
+        ax.set_title(name, fontsize=8, pad=3)
+    scale_bar(axes[0], e - 3.5, n + 9.0, 10.0)
 
     handles = [
-        Line2D([], [], color=C_CLEAR, lw=1.0, label="No violation"),
-        Line2D([], [], color=C_LOS, lw=1.0, label="Loss of separation"),
-        Line2D([], [], color=C_AREA, lw=1.0, label="Restricted-area entry"),
-        Line2D([], [], marker=(3, 0, -90), ls="", color=fa.BLUE, ms=6, label="Controlled aircraft"),
-        Line2D([], [], marker=(3, 0, -90), ls="", color="0.25", ms=6, label="Intruder"),
-        Line2D([], [], color="0.45", lw=0.7, ls=(0, (1, 1.2)), label="Intruder prediction"),
+        Line2D([], [], color=C_CLEAR, lw=1.0, marker="o", ms=3, label="No violation"),
+        Line2D([], [], color=C_LOS, lw=1.0, marker="x", ms=3.5, label="Loss of separation"),
+        Line2D([], [], color=C_AREA, lw=1.0, marker="s", ms=3, label="Area entry"),
+        Line2D([], [], marker=(3, 0, -90), ls="", color=fa.BLUE, ms=5, label="Controlled"),
+        Line2D([], [], color="0.45", marker=(3, 0, -90), mfc="0.25", mec="0.25", ms=5, lw=0.7,
+               ls=(0, (1, 1.2)), label="Intruder, predicted"),
+        Line2D([], [], color="k", lw=0.8, ls=(0, (3, 1.5)), label="5 NM"),
     ]
-    if (cls == "exit").any():
-        handles.insert(3, Line2D([], [], color=C_EXIT, lw=1.0, label="Sector exit"))
-    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=6.5,
-               handlelength=1.8, columnspacing=1.0)
-    fig.tight_layout(rect=(0, 0.17, 1, 1))
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=7,
+               handlelength=1.9, columnspacing=0.9, handletextpad=0.5, borderaxespad=0.1)
     path = os.path.join(OUT, "probe.pdf")
-    fig.savefig(path, bbox_inches="tight")
-    fig.savefig(path.replace(".pdf", ".png"), dpi=200, bbox_inches="tight")
-    counts = {c: int((cls == c).sum()) for c in ("clear", "los", "area", "exit")}
-    print("wrote", path, counts, "zero:", cls[zero])
+    fig.savefig(path)
+    fig.savefig(path.replace(".pdf", ".png"), dpi=300)
+    for a1 in (-1.0, 0.0, 1.0):
+        print(a1, [(float(a), c) for a, c in zip(probe.a0[probe.a1 == a1], cls[probe.a1 == a1])])
 
 
 def fa_tri(ax, pos, nxt, color, size=1.3):

@@ -1,9 +1,9 @@
 """Paper Fig. 3: what a zero heading action does, goal-anchored vs route-anchored.
 
-Run from bluesky-gym/:
+Run from any folder, e.g. the repository root:
 
-    python ../results/analysis/fig_anchor.py sheet        # candidates, PNG
-    python ../results/analysis/fig_anchor.py figure 12    # paper figure, SA episode 12
+    python results/analysis/fig_anchor.py sheet        # candidates, PNG
+    python results/analysis/fig_anchor.py figure 12    # paper figure, SA episode 12
 
 Uses single-aircraft validation episodes (eval seed 7777, regenerated as in
 fig_scenario.py) and the real route planner with the final settings. The
@@ -25,14 +25,15 @@ from matplotlib.patches import Polygon as MplPolygon, Patch, Wedge
 from matplotlib.lines import Line2D
 from gymnasium.utils import seeding
 
-sys.path.insert(0, os.getcwd())          # run from bluesky-gym/, like the other scripts
+GYM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "bluesky-gym")
+sys.path.insert(0, GYM)                  # the code, from wherever the script is started
 
 from core.scenario import ScenarioGenerator
 from solution.route import RoutePlanner, to_nm
 
 SEED = 7777
 CENTER = (52.0, 4.0)
-OUT = os.path.join("..", "latex", "figures")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "latex", "figures")
 
 SPEED_NM_S = 150.0 / 1852.0
 TURN_RATE = math.degrees(9.81 * math.tan(math.radians(25.0)) / 150.0)   # deg/s

@@ -1,9 +1,9 @@
 """Paper Fig. 1: the problem setting, one panel per setting.
 
-Run from bluesky-gym/:
+Run from any folder, e.g. the repository root:
 
-    python ../results/analysis/fig_scenario.py sheet          # candidates 0-11, PNG
-    python ../results/analysis/fig_scenario.py figure 9 1     # paper figure: SA ep 9, MA ep 1
+    python results/analysis/fig_scenario.py sheet          # candidates 0-11, PNG
+    python results/analysis/fig_scenario.py figure 9 1     # paper figure: SA ep 9, MA ep 1
 
 Regenerates validation episodes (eval seed 7777) without the simulator: the
 validation stream calls ScenarioGenerator.generate on one seeded generator in
@@ -24,13 +24,14 @@ from matplotlib.patches import Polygon as MplPolygon, Patch
 from matplotlib.lines import Line2D
 from gymnasium.utils import seeding
 
-sys.path.insert(0, os.getcwd())          # run from bluesky-gym/, like the other scripts
+GYM = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "bluesky-gym")
+sys.path.insert(0, GYM)                  # the code, from wherever the script is started
 
 from core.scenario import ScenarioGenerator
 
 SEED = 7777
 CENTER = (52.0, 4.0)
-OUT = os.path.join("..", "latex", "figures")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "latex", "figures")
 
 
 def gen(kind):

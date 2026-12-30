@@ -6,12 +6,29 @@
 final models. `test/neutral_2084515/` has the same for the do-nothing policy,
 which just flies straight at the goal.
 
+The baselines were run later with `solution/validate.py` on seed 42:
+`test/baselines_sa_2732776/` and `test/baselines_ma_2732778/` hold the planned
+route (`r_none`) and the planned route with MVP (`mvp`).
+`test/final_rerun_sa_2732777/` and `test/final_rerun_ma_2732779/` rerun the
+final models the same way. They give exactly the numbers of `final_2545470`,
+so all rows fly the same episodes and the files merge:
+
+    cd bluesky-gym
+    python -m solution.validate --summarize ../results/test/baselines_sa_2732776/val.json ../results/test/final_rerun_sa_2732777/val.json
+
 | Track | Policy | Intrusion [s] | Restricted [s] | Outside [s] | Sum [s] | Goal | Clean | Flight [s] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SA | do nothing | 96.0 | 130.0 | 0.0 | 226.0 | 100% | 9.9% | 852 |
+| SA | planned route | 135.5 | 2.4 | 0.0 | 137.9 | 100% | 21.7% | 1025 |
+| SA | planned route + MVP | 48.8 | 9.3 | 0.8 | 59.0 | 100% | 41.5% | 1066 |
 | SA | final | 12.4 | 1.8 | 0.1 | 14.3 | 100% | 76.8% | 1153 |
 | MA | do nothing | 64.8 | 121.7 | 0.0 | 186.4 | 100% | 17.9% | 848 |
+| MA | planned route | 131.5 | 2.5 | 0.0 | 134.0 | 100% | 25.3% | 1050 |
+| MA | planned route + MVP | 0.1 | 6.6 | 2.3 | 9.0 | 99.97% | 92.2% | 1071 |
 | MA | final | 2.9 | 2.1 | 0.0 | 5.0 | 100% | 91.5% | 1066 |
+
+Paired differences of the sum, MVP minus final: SA 44.66 +- 3.95 s, MA
+3.99 +- 0.75 s.
 
 Times are seconds per flight (per aircraft in MA, 10 000 aircraft). A clean
 flight reaches its goal without any intrusion, restricted-area entry or sector
@@ -40,6 +57,22 @@ exception is `val_ma_2723455`, a 1000-episode MA run I did afterwards:
 | MA `ma_2531101` with the lateral offset, no retraining | 8.01 | 89.6% |
 | MA `ma_2539972` (20M more with the lateral offset), final | 8.04 | 89.9% |
 
+## MVP grid
+
+`mvp_grid/` has the 23 validation jobs (seed 7777) of the MVP settings grid,
+86 settings in SA and 98 in MA plus the planned route alone (`r_none`). Labels
+read `r_<version>_<method>_<look-ahead>_<f>`, where `cur` is BlueSky's version
+(change added to the current velocity) and `rou` adds the change to the
+velocity the route commands. All jobs of a track fly the same episodes, so
+they merge:
+
+    cd bluesky-gym
+    python -m solution.validate --summarize ../results/mvp_grid/val_sa_*/val.json
+    python -m solution.validate --summarize ../results/mvp_grid/val_ma_*/val.json
+
+The lowest sum, which is what went to the test set: SA `r_rou_BOTH_60_1.5`
+(65.26 s, 43.6% clean), MA `r_cur_BOTH_60_1.2` (9.65 s, 90.3% clean).
+
 ## The other folders
 
 `training/` has the training log and settings (`*_meta.json`) for every stage
@@ -50,8 +83,9 @@ of both final models. The SA line is `sa_2517964`, `sa_2521686`,
 `videos/video_2549833/` has the videos of five scenarios per setting and the
 seed tables they were picked from (`seeds_*.json`).
 
-`analysis/` has the scripts behind the numbers above, all run from
-`bluesky-gym/`. `route_conflicts.py` shows where the multi-agent intrusions
+`analysis/` has the scripts behind the numbers above, run from
+`bluesky-gym/`. The `fig_*.py` scripts draw the paper figures into
+`latex/figures/` and run from any folder. `route_conflicts.py` shows where the multi-agent intrusions
 happen and what the lateral offset changes. `traffic_counts.py` measures how
 much harder the re-timed training traffic is. `ablation_table.py` and
 `probe_accuracy.py` are described below.

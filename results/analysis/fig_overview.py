@@ -1,13 +1,13 @@
-"""Paper Fig. 2: one decision step of the method (diagram, no data).
+"""Paper Fig. 2: one decision step, drawn as the agent-environment loop.
 
 Run from anywhere:
 
     python results/analysis/fig_overview.py
 
 Writes latex/figures/overview.pdf (+ .png preview, + .svg with editable text),
-single-column width. The
-probe's arrow ends at the observation and nothing reaches the command except
-the policy and the route: the probe informs, it does not override.
+single-column width. The probe's arrow ends at the observation and nothing
+reaches the command except the action and the route bearing: the probe
+informs, it does not override.
 """
 import os
 
@@ -19,82 +19,87 @@ from matplotlib.patches import FancyBboxPatch
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "latex", "figures")
 
 ROUTE = ("#e3edf7", "#1f5fa8")     # fill, edge: route planner (blue, as in Fig. 1)
-PROBE = ("#fdebd3", "#d9822b")     # maneuver probe (orange)
+PROBE = ("#fdebd3", "#b5651d")     # maneuver probe (orange)
 NEUTRAL = ("#f2f2f2", "0.3")
 POLICY = ("#e4f1e6", "#2e8b57")
+LINE = "0.25"
 
 
 def box(ax, x, y, w, h, colors, title, sub=None):
     fc, ec = colors
-    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.15",
-                                fc=fc, ec=ec, lw=0.9))
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.0,rounding_size=0.15",
+                                fc=fc, ec=ec, lw=0.9, zorder=2))
     if sub is None:
-        ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=7.5,
-                fontweight="bold")
+        ax.text(x + w / 2, y + h / 2, title, ha="center", va="center", fontsize=8,
+                fontweight="bold", zorder=3)
     else:
-        ax.text(x + w / 2, y + h - 0.35, title, ha="center", va="center", fontsize=7.5,
-                fontweight="bold")
-        ax.text(x + w / 2, y + (h - 0.6) / 2, sub, ha="center", va="center", fontsize=6.5)
+        ax.text(x + w / 2, y + 0.68 * h, title, ha="center", va="center", fontsize=8,
+                fontweight="bold", zorder=3)
+        ax.text(x + w / 2, y + 0.29 * h, sub, ha="center", va="center", fontsize=7, zorder=3)
 
 
-def arrow(ax, xy_from, xy_to, color="0.25", label=None, label_xy=None, ha="left"):
-    ax.annotate("", xy=xy_to, xytext=xy_from,
-                arrowprops=dict(arrowstyle="-|>", color=color, lw=0.9, mutation_scale=7,
-                                shrinkA=0, shrinkB=0))
-    if label:
-        ax.text(*label_xy, label, fontsize=6, ha=ha, va="center", color=color, style="italic")
+def path(ax, pts, color=LINE, ls="-"):
+    """Polyline with an arrowhead at its end."""
+    if len(pts) > 2:
+        xs, ys = zip(*pts[:-1])
+        ax.plot(xs, ys, color=color, lw=0.9, ls=ls, zorder=1, solid_joinstyle="miter")
+    ax.annotate("", xy=pts[-1], xytext=pts[-2], zorder=1,
+                arrowprops=dict(arrowstyle="-|>", color=color, lw=0.9, ls=ls,
+                                mutation_scale=7, shrinkA=0, shrinkB=0))
 
 
-def path_arrow(ax, pts, color="0.25"):
-    """Polyline with an arrowhead on the last segment."""
-    xs, ys = zip(*pts)
-    ax.plot(xs[:-1], ys[:-1], color=color, lw=0.9, solid_capstyle="butt")
-    ax.plot(xs[-3:-1], ys[-3:-1], color=color, lw=0.9)
-    arrow(ax, pts[-2], pts[-1], color)
+def label(ax, x, y, text, color=LINE, ha="left", **kw):
+    ax.text(x, y, text, fontsize=7, ha=ha, va="center", color=color, **kw)
 
 
 def main():
-    plt.rcParams.update({"font.family": "serif", "font.serif": ["Times New Roman", "STIXGeneral"],
+    plt.rcParams.update({"font.family": "serif",
+                         "font.serif": ["Times New Roman", "Liberation Serif", "STIXGeneral"],
                          "mathtext.fontset": "stix", "pdf.fonttype": 42,
                          "svg.fonttype": "none"})   # SVG keeps text editable
-    fig, ax = plt.subplots(figsize=(3.5, 3.05))
-    ax.set_xlim(-0.9, 10.9); ax.set_ylim(0.0, 10.0)
+    fig, ax = plt.subplots(figsize=(3.5, 2.95))
+    fig.subplots_adjust(0, 0, 1, 1)
+    ax.set_xlim(-0.75, 11.05); ax.set_ylim(-0.1, 9.85)
     ax.axis("off")
 
-    box(ax, 0.5, 8.7, 9.0, 1.0, NEUTRAL, "BlueSky simulation")
-    box(ax, 0.5, 6.4, 3.7, 1.3, ROUTE, "Route planner", "once per episode")
-    box(ax, 5.8, 6.4, 3.7, 1.3, PROBE, "Maneuver probe", "every step")
-    box(ax, 0.5, 3.95, 9.0, 1.55, NEUTRAL, "Observation",
-        "own aircraft and route, traffic, restricted areas,\npredicted outcomes of the candidates")
-    box(ax, 0.5, 2.25, 9.0, 1.0, POLICY, "Policy")
-    box(ax, 0.5, 0.3, 9.0, 1.15, NEUTRAL, "Command",
-        "heading = route bearing + offset, speed")
+    box(ax, 0.0, 0.0, 10.0, 1.2, NEUTRAL, "BlueSky simulation", "advances 10 s")
+    box(ax, 1.1, 2.4, 3.3, 1.3, ROUTE, "Route planner", "once per episode")
+    box(ax, 1.1, 5.0, 3.3, 1.3, PROBE, "Maneuver probe", "27 candidates")
+    box(ax, 0.0, 7.9, 4.4, 1.7, NEUTRAL, "Observation")
+    box(ax, 6.6, 7.9, 3.4, 1.7, POLICY, "Policy", "actor network")
+    box(ax, 6.0, 4.6, 4.0, 1.7, NEUTRAL, "Command",
+        r"$\psi_{\mathrm{cmd}} = \beta + 45^\circ a_\psi$, $v_{\mathrm{cmd}}$")
 
-    # simulation -> planner, probe, observation
-    arrow(ax, (2.35, 8.7), (2.35, 7.7), label="areas, goal", label_xy=(2.5, 8.2))
-    arrow(ax, (7.65, 8.7), (7.65, 7.7), label="traffic", label_xy=(7.8, 8.2))
-    arrow(ax, (5.0, 8.7), (5.0, 5.5), label="state", label_xy=(5.15, 8.2))
-    # planner and probe -> observation (the probe stops here)
-    arrow(ax, (2.35, 6.4), (2.35, 5.5), ROUTE[1], label="route", label_xy=(2.5, 5.95))
-    arrow(ax, (7.65, 6.4), (7.65, 5.5), PROBE[1], label="predictions", label_xy=(7.8, 5.95))
-    # observation -> policy -> command
-    arrow(ax, (5.0, 3.95), (5.0, 3.25))
-    arrow(ax, (5.0, 2.25), (5.0, 1.45))
-    # planner -> command: the route is the heading reference
-    path_arrow(ax, [(0.5, 7.05), (-0.45, 7.05), (-0.45, 0.875), (0.5, 0.875)], ROUTE[1])
-    ax.text(-0.62, 4.0, "route bearing", rotation=90, fontsize=6, ha="center", va="center",
-            color=ROUTE[1], style="italic")
-    # command -> simulation: the next 10 s
-    path_arrow(ax, [(9.5, 0.875), (10.45, 0.875), (10.45, 9.2), (9.5, 9.2)])
-    ax.text(10.62, 4.9, "next 10 s", rotation=270, fontsize=6, ha="center", va="center",
-            color="0.25", style="italic")
+    # simulation -> observation, with a branch to the probe
+    path(ax, [(0.45, 1.2), (0.45, 7.9)])
+    path(ax, [(0.45, 5.65), (1.1, 5.65)])
+    ax.plot(0.45, 5.65, "o", ms=2.5, color=LINE, zorder=3)
+    label(ax, 0.1, 4.0, "state, traffic, areas", rotation=90, ha="center")
+    # simulation -> planner -> probe -> observation
+    path(ax, [(2.75, 1.2), (2.75, 2.4)]); label(ax, 2.92, 1.8, "areas, goal")
+    path(ax, [(2.75, 3.7), (2.75, 5.0)], ROUTE[1])
+    label(ax, 2.92, 4.35, r"route, $\beta$", ROUTE[1])
+    path(ax, [(2.75, 6.3), (2.75, 7.9)], PROBE[1])
+    label(ax, 2.58, 7.1, "predictions", PROBE[1], ha="right")
+    # planner -> command (bearing) and observation (route)
+    path(ax, [(4.4, 3.05), (5.2, 3.05), (5.2, 5.45), (6.0, 5.45)], ROUTE[1])
+    path(ax, [(5.2, 5.45), (5.2, 8.25), (4.4, 8.25)], ROUTE[1])
+    ax.plot(5.2, 5.45, "o", ms=2.5, color=ROUTE[1], zorder=3)
+    label(ax, 5.45, 5.8, r"$\beta$", ROUTE[1]); label(ax, 5.35, 7.1, "route", ROUTE[1])
+    # observation -> policy -> command -> simulation
+    path(ax, [(4.4, 9.1), (6.6, 9.1)]); label(ax, 5.5, 9.42, r"$o_t$", ha="center")
+    path(ax, [(8.0, 7.9), (8.0, 6.3)]); label(ax, 8.17, 7.1, r"$a_\psi, a_v$")
+    path(ax, [(8.0, 4.6), (8.0, 1.2)])
+    # reward, used only in training
+    path(ax, [(10.0, 0.6), (10.45, 0.6), (10.45, 8.75), (10.0, 8.75)], "0.45", (0, (3, 2)))
+    label(ax, 10.78, 4.6, r"reward $r_t$ (training only)", "0.35", ha="center", rotation=270)
 
     os.makedirs(OUT, exist_ok=True)
-    path = os.path.join(OUT, "overview.pdf")
-    fig.savefig(path, bbox_inches="tight", pad_inches=0.02)
-    fig.savefig(path.replace(".pdf", ".png"), dpi=200, bbox_inches="tight", pad_inches=0.02)
-    fig.savefig(path.replace(".pdf", ".svg"), bbox_inches="tight", pad_inches=0.02)
-    print("wrote", os.path.normpath(path))
+    out = os.path.join(OUT, "overview.pdf")
+    fig.savefig(out)
+    fig.savefig(out.replace(".pdf", ".png"), dpi=300)
+    fig.savefig(out.replace(".pdf", ".svg"))
+    print("wrote", os.path.normpath(out))
 
 
 if __name__ == "__main__":

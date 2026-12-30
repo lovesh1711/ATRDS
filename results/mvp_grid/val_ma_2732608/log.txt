@@ -1,0 +1,85 @@
+validating 2 MA models x 300 episodes, eval seed 7777, 7 workers
+  r_cur_BOTH_60_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'current', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 60, 'mvp_rfach': 1.01}
+  r_rou_BOTH_60_1.01 /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/models/ma/ppo_ma.zip  overrides {'policy': 'zero', 'probe': False, 'share_intent': False, 'mvp_base': 'route', 'mvp_rmethh': 'BOTH', 'mvp_dtlook': 60, 'mvp_rfach': 1.01}
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+<frozen importlib._bootstrap>:488: RuntimeWarning: Your system is avx2 capable but pygame was not built with support for it. The performance of some of your blits could be adversely affected. Consider enabling compile time detection with environment variables like PYGAME_DETECT_AVX2=1 if you are compiling without cross compilation.
+Using Python-based geo functionsUsing Python-based geo functionsUsing Python-based geo functionsUsing Python-based geo functions
+
+
+
+Using Python-based geo functions
+Using Python-based geo functions
+Using Python-based geo functions
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Reading magnetic variation data
+Reading magnetic variation dataReading magnetic variation dataReading magnetic variation dataReading magnetic variation dataReading magnetic variation data
+
+
+
+
+Reading magnetic variation data
+
+
+
+
+
+Simulation node b'\x00\xb0\x9c\xca|' quitting.
+  2/22 shards, 389 s
+Simulation node b'\x00l\x10\xae\xdf' quitting.
+Simulation node b'\x00\xeb\\^\xa1' quitting.
+  4/22 shards, 405 s
+Simulation node b'\x00{YE\xd5' quitting.
+  6/22 shards, 407 s
+Simulation node b'\x00\xf6-8\xd9' quitting.
+Simulation node b'\x00\xca\x1eo\xc2' quitting.
+Simulation node b'\x00d\xefT\xe5' quitting.
+  8/22 shards, 747 s
+Simulation node b'\x00\xb0\x9c\xca|' quitting.
+Simulation node b'\x00l\x10\xae\xdf' quitting.
+  10/22 shards, 782 s
+Simulation node b'\x00\xf6-8\xd9' quitting.
+Simulation node b'\x00\xeb\\^\xa1' quitting.
+  12/22 shards, 787 s
+Simulation node b'\x00{YE\xd5' quitting.
+Simulation node b'\x00\xca\x1eo\xc2' quitting.
+  14/22 shards, 821 s
+Simulation node b'\x00d\xefT\xe5' quitting.
+Simulation node b'\x00\xb0\x9c\xca|' quitting.
+  16/22 shards, 1145 s
+  18/22 shards, 1161 s
+  20/22 shards, 1176 s
+  22/22 shards, 1513 s
+done in 1513 s -> /lfs/usrhome/phd/ae24d401/lovesh/parallelized_env/results/val_ma_2732608/val.json
+
+300 episodes, identical across models (ma, eval seed 7777)
+
+model                 ALL3   intr  restr   out  flight   goal clean% miss        vs best P(best)
+r_cur_BOTH_60_1.01   12.16   0.24   7.76  4.16  1106.4  0.999   89.0    4                  1.000
+r_rou_BOTH_60_1.01   47.94  40.78   6.97  0.19  1099.2  1.000   38.8    0 +35.78 +- 2.89   0.000
+
+Ranked by ALL3 (violation seconds). clean% = flights with goal reached and no
+intrusion, restricted entry or sector exit (MA: per aircraft).
+vs best = paired difference over the same episodes, +- its standard error.
+Pick the best; anything within ~2 SE of it is a statistical tie.

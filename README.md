@@ -87,10 +87,10 @@ errors of it is a tie, and ties go to the higher share of clean flights. Only
 the chosen models ran on seed 42. Since every model flies the same scenarios,
 differences are paired per episode, and I report them as mean ± standard error.
 
-This mattered. Three training seeds of the same configuration spread over about
-6 s of ALL3 early on, more than most of the tweaks I was testing, so a single
-run proves little. The trainers also refuse any seed that would put a rollout
-worker on seed 42.
+This mattered. Three training seeds of the same SA configuration ended the
+first stage between 51.9 and 63.8 s of ALL3, a wider spread than most of the
+tweaks I was testing, so a single run proves little. The trainers also refuse
+any seed that would put a rollout worker on seed 42.
 
 ## Results
 
@@ -99,13 +99,64 @@ worker on seed 42.
 | Setting | Policy | Intrusion [s] | Restricted [s] | Outside [s] | ALL3 [s] | Goal | Clean | Flight time [s] |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | SA | do nothing | 96.0 | 130.0 | 0.0 | 226.0 | 100% | 9.9% | 852 |
-| SA | **mine** | **12.4** | **1.8** | **0.1** | **14.3** | **100%** | **76.8%** | 1153 |
+| SA | planned route | 135.5 | 2.4 | 0.0 | 137.9 | 100% | 21.7% | 1025 |
+| SA | planned route + MVP | 48.8 | 9.3 | 0.8 | 59.0 | 100% | 41.5% | 1066 |
+| SA | **mine** | 12.4 | 1.8 | 0.1 | 14.3 | 100% | 76.8% | 1153 |
 | MA | do nothing | 64.8 | 121.7 | 0.0 | 186.4 | 100% | 17.9% | 848 |
-| MA | **mine** | **2.9** | **2.1** | **0.0** | **5.0** | **100%** | **91.5%** | 1066 |
+| MA | planned route | 131.5 | 2.5 | 0.0 | 134.0 | 100% | 25.3% | 1050 |
+| MA | planned route + MVP | 0.1 | 6.6 | 2.3 | 9.0 | 99.97% | 92.2% | 1071 |
+| MA | **mine** | 2.9 | 2.1 | 0.0 | 5.0 | 100% | 91.5% | 1066 |
 
 Seconds per flight (per aircraft in MA, 10 000 aircraft). "Do nothing" flies
-straight at the goal. The price is a longer flight: about 300 s more in SA and
-220 s more in MA, from going around the obstacles.
+straight at the goal. "Planned route" is my policy's zero action: it follows
+the route around the restricted areas at nominal speed (in MA with the lateral
+offset). "Planned route + MVP" adds BlueSky's conflict resolution on top,
+tuned on the validation stream (see below).
+
+The planned route on its own removes almost all restricted-area time, but the
+intrusion time goes up, because routes around the same obstacle share its
+corners. MVP fixes much of that in SA, but its manoeuvres push the aircraft
+into the restricted areas, which it doesn't know about. My policy has
+44.7 ± 4.0 s less unsafe time than MVP in SA and 4.0 ± 0.8 s less in MA. In MA,
+where both aircraft of a pair resolve, MVP is better at separation alone
+(0.1 s of intrusion against 2.9 s), but it spends more time in restricted
+areas and outside the sector, and 3 of its 10 000 aircraft miss the goal. The
+clean shares there are a tie (92.2% against 91.5%, a difference of
+0.6 ± 0.4 points).
+
+The price is a longer flight. The planned route adds 173 s in SA and 202 s in
+MA over flying straight, and my policy adds another 128 s in SA and 16 s in MA
+to resolve conflicts.
+
+### The MVP baseline (validation, seed 7777)
+
+MVP runs as in BlueSky: state-based conflict detection with a 5 NM protected
+zone every second, and for each conflict the velocity change that pushes the
+closest point of approach out to f times 5 NM, summed over conflicts. In SA the
+intruders don't resolve. In MA both aircraft of a pair do, each with the full
+change, which is BlueSky's default. Besides BlueSky's own version, where the
+change is added to the current velocity, I tried one where it is added to the
+velocity the route commands, so the aircraft keeps following the turns of its
+route while it resolves (`solution/mvp.py`).
+
+The grid: both versions, resolution by heading, speed or both, look-ahead 120,
+300 or 600 s, and f of 1.01, 1.2 or 1.5. The best settings sat at the shortest
+look-ahead, so I extended the heading-and-speed case to look-ahead 30 to 120 s
+and f up to 3. That makes 86 settings in SA and 98 in MA, plus the planned
+route alone. I took the setting with the lowest unsafe time in each:
+
+| Setting | MVP version | Look-ahead | f | ALL3 [s] | Intrusion [s] | Restricted [s] | Clean |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SA | added to the route velocity | 60 s | 1.5 | 65.3 | 56.4 | 7.8 | 43.6% |
+| MA | BlueSky's, added to the current velocity | 60 s | 1.2 | 9.7 | 0.1 | 8.2 | 90.3% |
+
+Look-ahead 30 and 45 s are worse in both settings, so 60 s is not just the edge
+of the grid. For a baseline I used the lowest unsafe time rather than my tie
+rule: in SA the tie rule would have picked f = 2.5 (73.0 s) for one more clean
+flight in 1000, which would have made MVP look worse than it is. In MA both
+give the same setting. On the 300 MA validation episodes MVP and my policy
+were a tie (9.65 against 8.04 s, 1.6 ± 1.2); the 1000 test episodes separate
+them.
 
 ### What each part adds (validation, seed 7777)
 
@@ -219,8 +270,27 @@ python -m solution.validate --kind ma --episodes 1000 --workers 8 --out offset.j
     ma_2531101 off3=ma_2531101+route_lateral_offset_nm=3 ma_2535702 ma_2539972
 ```
 
-Model files aren't in git. The validation command needs the models in
-`results/ablation/`, which I can share on request.
+The baselines on the test set. With seed 42, `solution/validate.py` flies
+the same episodes as the harness (run on the final models it gives exactly
+14.31 and 5.02 s again), so these rows pair with the ones above:
+
+```bash
+python -m solution.validate --kind sa --episodes 1000 --eval-seed 42 --out sa_base.json \
+    route=../models/sa/ppo_sa.zip+policy=zero+probe=false \
+    mvp=../models/sa/ppo_sa.zip+policy=zero+probe=false+mvp_base=route+mvp_rmethh=BOTH+mvp_dtlook=60+mvp_rfach=1.5
+python -m solution.validate --kind ma --episodes 1000 --eval-seed 42 --out ma_base.json \
+    route=../models/ma/ppo_ma.zip+policy=zero+probe=false+share_intent=false \
+    mvp=../models/ma/ppo_ma.zip+policy=zero+probe=false+share_intent=false+mvp_base=current+mvp_rmethh=BOTH+mvp_dtlook=60+mvp_rfach=1.2
+python -m solution.validate --summarize ../results/mvp_grid/val_sa_*/val.json   # the whole SA grid
+```
+
+`mvp_base` is `current` (BlueSky's version) or `route`, `mvp_rmethh` is `HDG`,
+`SPD` or `BOTH`, `mvp_dtlook` the look-ahead in seconds and `mvp_rfach` the
+factor f. The planned route and MVP don't use the trained network; the model
+file only supplies the environment settings.
+
+Only the final models are in git. The validation command for the offset needs
+the models in `results/ablation/`, which I can share on request.
 
 I trained on a PBS cluster, in stages, with `python -m solution.train_sa` and
 `python -m solution.train_ma` (try `--help`). For every stage,
@@ -242,15 +312,17 @@ bluesky-gym/                the parts of TU Delft's BlueSky-Gym I use (MIT licen
     training.py             shared PPO setup for train_sa.py and train_ma.py
     evaluate.py             test-set protocol through the environment's harness
     validate.py             paired comparison on a validation stream
+    mvp.py                  BlueSky's MVP conflict resolution as a baseline
     record.py, pick_video_seeds.py   videos
     selftest.py             quick checks, worth running first
 models/                     the two final models and their settings
 results/
-  test/                     seed-42 runs of the final models and of doing nothing
+  test/                     seed-42 runs: final models, doing nothing, planned route and MVP
   validation/               every seed-7777 comparison used above
+  mvp_grid/                 the MVP settings grid on the validation stream
   ablation/                 settings and logs of the older models in the ablation
   training/                 logs and settings of every training stage
-  analysis/                 ablation table, probe accuracy, route conflicts
+  analysis/                 ablation table, probe accuracy, route conflicts, paper figures
   videos/                   five scenarios per setting
 ```
 
